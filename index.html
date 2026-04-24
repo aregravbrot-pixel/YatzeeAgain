@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maxi Yatzy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Turn indicator -->
+  <header id="turn-bar">
+    <span id="turn-indicator">Player's turn</span>
+    <span id="rolls-indicator">Rolls left: <strong id="rolls-remaining">3</strong></span>
+  </header>
+
+  <main id="game-area">
+
+    <!-- Scorecard -->
+    <section id="scorecard">
+      <table>
+        <thead>
+          <tr>
+            <th class="cat-name">Category</th>
+            <th class="player-col">You</th>
+            <th class="computer-col">CPU</th>
+          </tr>
+        </thead>
+        <tbody id="score-rows">
+          <!-- Upper section -->
+          <tr class="section-header"><td colspan="3">Upper Section</td></tr>
+          <tr class="score-row" data-category="ones">
+            <td class="cat-name">Ones</td>
+            <td class="player-score" id="score-player-ones">—</td>
+            <td class="computer-score" id="score-computer-ones">—</td>
+          </tr>
+          <tr class="score-row" data-category="twos">
+            <td class="cat-name">Twos</td>
+            <td class="player-score" id="score-player-twos">—</td>
+            <td class="computer-score" id="score-computer-twos">—</td>
+          </tr>
+          <tr class="score-row" data-category="threes">
+            <td class="cat-name">Threes</td>
+            <td class="player-score" id="score-player-threes">—</td>
+            <td class="computer-score" id="score-computer-threes">—</td>
+          </tr>
+          <tr class="score-row" data-category="fours">
+            <td class="cat-name">Fours</td>
+            <td class="player-score" id="score-player-fours">—</td>
+            <td class="computer-score" id="score-computer-fours">—</td>
+          </tr>
+          <tr class="score-row" data-category="fives">
+            <td class="cat-name">Fives</td>
+            <td class="player-score" id="score-player-fives">—</td>
+            <td class="computer-score" id="score-computer-fives">—</td>
+          </tr>
+          <tr class="score-row" data-category="sixes">
+            <td class="cat-name">Sixes</td>
+            <td class="player-score" id="score-player-sixes">—</td>
+            <td class="computer-score" id="score-computer-sixes">—</td>
+          </tr>
+          <tr class="bonus-row">
+            <td class="cat-name">Bonus (≥63)</td>
+            <td class="player-score" id="score-player-bonus">—</td>
+            <td class="computer-score" id="score-computer-bonus">—</td>
+          </tr>
+
+          <!-- Lower section -->
+          <tr class="section-header"><td colspan="3">Lower Section</td></tr>
+          <tr class="score-row" data-category="one_pair">
+            <td class="cat-name">One pair</td>
+            <td class="player-score" id="score-player-one_pair">—</td>
+            <td class="computer-score" id="score-computer-one_pair">—</td>
+          </tr>
+          <tr class="score-row" data-category="two_pairs">
+            <td class="cat-name">Two pairs</td>
+            <td class="player-score" id="score-player-two_pairs">—</td>
+            <td class="computer-score" id="score-computer-two_pairs">—</td>
+          </tr>
+          <tr class="score-row" data-category="three_of_a_kind">
+            <td class="cat-name">Three of a kind</td>
+            <td class="player-score" id="score-player-three_of_a_kind">—</td>
+            <td class="computer-score" id="score-computer-three_of_a_kind">—</td>
+          </tr>
+          <tr class="score-row" data-category="four_of_a_kind">
+            <td class="cat-name">Four of a kind</td>
+            <td class="player-score" id="score-player-four_of_a_kind">—</td>
+            <td class="computer-score" id="score-computer-four_of_a_kind">—</td>
+          </tr>
+          <tr class="score-row" data-category="five_of_a_kind">
+            <td class="cat-name">Five of a kind</td>
+            <td class="player-score" id="score-player-five_of_a_kind">—</td>
+            <td class="computer-score" id="score-computer-five_of_a_kind">—</td>
+          </tr>
+          <tr class="score-row" data-category="small_straight">
+            <td class="cat-name">Small straight (1–5)</td>
+            <td class="player-score" id="score-player-small_straight">—</td>
+            <td class="computer-score" id="score-computer-small_straight">—</td>
+          </tr>
+          <tr class="score-row" data-category="large_straight">
+            <td class="cat-name">Large straight (2–6)</td>
+            <td class="player-score" id="score-player-large_straight">—</td>
+            <td class="computer-score" id="score-computer-large_straight">—</td>
+          </tr>
+          <tr class="score-row" data-category="full_straight">
+            <td class="cat-name">Full straight (1–6)</td>
+            <td class="player-score" id="score-player-full_straight">—</td>
+            <td class="computer-score" id="score-computer-full_straight">—</td>
+          </tr>
+          <tr class="score-row" data-category="full_house">
+            <td class="cat-name">Full house</td>
+            <td class="player-score" id="score-player-full_house">—</td>
+            <td class="computer-score" id="score-computer-full_house">—</td>
+          </tr>
+          <tr class="score-row" data-category="chance">
+            <td class="cat-name">Chance</td>
+            <td class="player-score" id="score-player-chance">—</td>
+            <td class="computer-score" id="score-computer-chance">—</td>
+          </tr>
+          <tr class="score-row maxi-yatzy-row" data-category="maxi_yatzy">
+            <td class="cat-name">Maxi Yatzy</td>
+            <td class="player-score" id="score-player-maxi_yatzy">—</td>
+            <td class="computer-score" id="score-computer-maxi_yatzy">—</td>
+          </tr>
+
+          <!-- Totals -->
+          <tr class="total-row">
+            <td class="cat-name">Total</td>
+            <td class="player-score" id="score-player-total">0</td>
+            <td class="computer-score" id="score-computer-total">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Right panel: dice + actions + saved throws -->
+    <aside id="right-panel">
+
+      <div id="saved-throws-panel">
+        <div class="saved-label">
+          <span>Your saved throws:</span>
+          <strong id="saved-player">0</strong>
+        </div>
+        <div class="saved-label">
+          <span>CPU saved throws:</span>
+          <strong id="saved-computer">0</strong>
+        </div>
+      </div>
+
+      <div id="dice-area">
+        <div class="die" id="die-0" data-index="0">?</div>
+        <div class="die" id="die-1" data-index="1">?</div>
+        <div class="die" id="die-2" data-index="2">?</div>
+        <div class="die" id="die-3" data-index="3">?</div>
+        <div class="die" id="die-4" data-index="4">?</div>
+        <div class="die" id="die-5" data-index="5">?</div>
+      </div>
+
+      <div id="action-bar">
+        <button id="btn-roll">Roll</button>
+        <button id="btn-saved-throw" disabled>Use saved throw</button>
+      </div>
+
+    </aside>
+
+  </main>
+
+</div>
+
+<!-- End-of-game dialog -->
+<dialog id="end-dialog">
+  <h2>Game over!</h2>
+  <div id="end-scores"></div>
+  <p id="end-winner"></p>
+  <button id="btn-play-again">Play again</button>
+</dialog>
+
+<script type="module" src="ui.js"></script>
+</body>
+</html>
