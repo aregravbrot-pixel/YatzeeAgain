@@ -1,7 +1,7 @@
 ---
 id: REQ-004
 title: Computer AI
-status: draft
+status: ready
 priority: medium
 ---
 
