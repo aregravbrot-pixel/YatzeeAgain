@@ -196,11 +196,15 @@ function showEndDialog() {
   const pTotal = game.totalScore(PLAYER);
   const cTotal = game.totalScore(COMPUTER);
 
+  const pLower = pTotal - pUpper - pBonus;
+  const cLower = cTotal - cUpper - cBonus;
+
   endScores.innerHTML = `
     <table style="width:100%;border-collapse:collapse">
       <tr><th></th><th>You</th><th>CPU</th></tr>
       <tr><td>Upper total</td><td>${pUpper}</td><td>${cUpper}</td></tr>
-      <tr><td>Bonus</td><td>${pBonus}</td><td>${cBonus}</td></tr>
+      <tr><td>Bonus (+50)</td><td>${pBonus}</td><td>${cBonus}</td></tr>
+      <tr><td>Lower total</td><td>${pLower}</td><td>${cLower}</td></tr>
       <tr><td><strong>Grand total</strong></td><td><strong>${pTotal}</strong></td><td><strong>${cTotal}</strong></td></tr>
     </table>`;
 
