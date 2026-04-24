@@ -12,6 +12,7 @@
    * Requirements are then broken down into implementation tasks using ticket system.
    * Implementation is done by selection a ticket, marking it as ongoing and then start the implementation in stages, creating tests first and then the code
 to make it pass.
+   * Make a separate commit after implementing a task
 
 ### Technology and architecture
    * Implementation should be in javascript and have a local webpage for manual usage.

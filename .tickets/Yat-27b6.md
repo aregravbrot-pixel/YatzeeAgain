@@ -1,6 +1,6 @@
 ---
 id: Yat-27b6
-status: open
+status: closed
 deps: [Yat-xj74, Yat-331x]
 links: []
 created: 2026-04-24T15:36:02Z

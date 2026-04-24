@@ -1,6 +1,6 @@
 ---
 id: Yat-xj74
-status: open
+status: closed
 deps: []
 links: []
 created: 2026-04-24T15:35:40Z

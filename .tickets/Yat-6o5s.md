@@ -1,6 +1,6 @@
 ---
 id: Yat-6o5s
-status: open
+status: closed
 deps: []
 links: []
 created: 2026-04-24T15:36:29Z

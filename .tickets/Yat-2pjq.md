@@ -1,6 +1,6 @@
 ---
 id: Yat-2pjq
-status: open
+status: closed
 deps: [Yat-bq67, Yat-2l28]
 links: []
 created: 2026-04-24T15:36:44Z
